@@ -106,6 +106,14 @@ const mem = {
 const ext = (url, label, cls='btn') => url ? `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener">${label}</a>` : '';
 const go  = (route, label, cls='btn') => `<button class="${cls}" data-go="${route}">${label}</button>`;
 const facts = arr => `<ul class="facts">${arr.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`;
+const calendrier = (titre='Le calendrier officiel 2027') => (C.parcoursup.calendrier||[]).length ? `<span class="eyebrow">${titre}</span>
+  <div class="list">${C.parcoursup.calendrier.map(([d,e])=>`<div class="row"><div>${esc(e)}<small>${esc(d)}</small></div></div>`).join('')}</div>
+  <p class="small">Source : calendrier officiel publié sur parcoursup.gouv.fr.</p>` : '';
+const capOffres = () => L.cap_parcoursup ? `<span class="eyebrow">Cap Parcoursup 2027</span>
+  <div class="list">
+    <div class="row"><div>Accompagnement en ligne<small>Six modules, en autonomie</small></div><span class="p">${esc(P.cap_en_ligne)}</span></div>
+    <div class="row"><div>Accompagnement personnalisé<small>Les six modules et quatre rendez-vous, au cabinet ou en visio. Réservé à 15 jeunes.</small></div><span class="p">${esc(P.cap_personnalise)}</span></div>
+  </div>` : '';
 const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent);
 const base = location.origin;
@@ -172,7 +180,7 @@ parent: () => {
   ${week}
   <h2>Ce qui vous préoccupe</h2>
   <div class="tiles">
-    <button class="tile" data-go="p-parcoursup"><b>Parcoursup 2027</b><span>Ce qui est connu aujourd'hui</span></button>
+    <button class="tile" data-go="p-parcoursup"><b>Parcoursup 2027</b><span>Le calendrier, et Cap Parcoursup 2027</span></button>
     <button class="tile" data-go="orientation-parents"><b>L'orientation de mon enfant</b><span>Le test gratuit, et après</span></button>
     <button class="tile" data-go="p-monado"><b>Comprendre mon ado</b><span>Mon Ado</span></button>
     <button class="tile" data-go="p-accomp"><b>Être accompagné</b><span>Bilans, séances, formations</span></button>
@@ -190,13 +198,15 @@ parent: () => {
 'p-parcoursup': () => `
   <h1>Parcoursup 2027</h1>
   <div class="card"><span class="eyebrow">Ce qui est confirmé</span>${facts(C.parcoursup.confirme)}</div>
-  <div class="card"><span class="eyebrow">Ce qui n'est pas encore connu</span>${facts(C.parcoursup.pas_encore_connu)}</div>
+  ${calendrier()}
+  ${(C.parcoursup.pas_encore_connu||[]).length ? `<div class="card"><span class="eyebrow">Ce qui n'est pas encore connu</span>${facts(C.parcoursup.pas_encore_connu)}</div>` : ''}
   <p class="small">Informations vérifiées le ${esc(C.parcoursup.verifie_le)}. Cette page est mise à jour à chaque annonce officielle.</p>
   <div class="card soft">
-    <p><b>Cap Parcoursup 2027 est en préparation.</b> Laissez votre adresse pour être prévenu de son ouverture.</p>
-    ${L.prevenir_parcoursup ? ext(L.prevenir_parcoursup,'Me prévenir') :
-      `<a class="btn" href="${mailto('Prévenez-moi : Cap Parcoursup 2027')}">Me prévenir par email</a><p class="small">Ou écrivez à ${esc(C.email_contact)}</p>`}
+    <p><b>Cap Parcoursup 2027 est ouvert.</b> Une méthode en ligne en six modules pour aider votre enfant à clarifier son projet, comparer les formations, préparer ses candidatures et prendre ses décisions. En autonomie, ou avec un accompagnement personnalisé.</p>
   </div>
+  ${capOffres()}
+  ${ext(L.cap_parcoursup,'Découvrir Cap Parcoursup 2027')}
+  ${ext(L.checklist_parcoursup,'Recevoir la checklist familiale gratuite','btn ghost')}
   ${installCard(false)}`,
 
 'p-monado': () => `
@@ -240,6 +250,8 @@ parent: () => {
     <div class="row"><div>Suivi Annuel Individualisé<small>8 séances, sur candidature</small></div><span class="p">${esc(P.suivi_annuel)}</span></div>
   </div>
   ${ext(L.rendez_vous,'Prendre rendez-vous')}
+  ${capOffres()}
+  ${ext(L.cap_parcoursup,'Découvrir Cap Parcoursup 2027','btn ghost')}
   <span class="eyebrow">Formations en ligne</span>
   <div class="list">
     <div class="row"><div>Apprendre à apprendre${L.apprendre_a_apprendre?`<small><a href="${esc(L.apprendre_a_apprendre)}" target="_blank" rel="noopener">Voir la formation</a></small>`:''}</div><span class="p">${esc(P.apprendre_a_apprendre)}</span></div>
@@ -319,7 +331,7 @@ jeune: () => {
   ${week}
   <div class="tiles">
     <button class="tile" data-go="j-test"><b>Mon orientation</b><span>Le test Profil Orientation</span></button>
-    <button class="tile" data-go="j-parcoursup"><b>Parcoursup 2027</b><span>Ce qui est connu</span></button>
+    <button class="tile" data-go="j-parcoursup"><b>Parcoursup 2027</b><span>Les dates à retenir</span></button>
     <button class="tile" data-go="j-apprendre"><b>Apprendre à apprendre</b><span>Tes méthodes de travail</span></button>
     ${(C.motivation_tests||[]).length ? `<button class="tile" data-go="j-motivation"><b>Motivation et confiance</b><span>Des tests pour mieux te connaître</span></button>` : ''}
   </div>
@@ -350,14 +362,16 @@ jeune: () => {
 'j-parcoursup': () => `
   <h1>Parcoursup 2027</h1>
   <div class="card"><span class="eyebrow">Ce qui est sûr</span>
-    <ul class="facts"><li>Tu passeras par Parcoursup en 2027.</li><li>Les critères d'examen des formations seront publics.</li><li>Si une formation te refuse, le refus sera expliqué.</li></ul></div>
-  <div class="card"><span class="eyebrow">Pas encore connu</span><p>Le calendrier 2027 n'est pas publié.</p></div>
+    <ul class="facts"><li>Tu passeras par Parcoursup en 2027.</li><li>Les critères d'examen des formations seront publics.</li><li>Tu n'écris une lettre de motivation que si la formation la demande.</li><li>Si une formation te refuse, le refus sera expliqué.</li></ul></div>
+  ${calendrier('Les dates à retenir')}
   <p class="small">Vérifié le ${esc(C.parcoursup.verifie_le)}.</p>
   <div class="card soft">
-    <p><b>Cap Parcoursup 2027 est en préparation.</b></p>
-    ${L.prevenir_parcoursup ? ext(L.prevenir_parcoursup,'Me prévenir') :
-      `<a class="btn" href="${mailto('Prévenez-moi : Cap Parcoursup 2027')}">Me prévenir par email</a>`}
+    <p><b>Cap Parcoursup 2027</b></p>
+    <p>Une méthode en ligne en six modules pour t'aider à clarifier ton projet, comparer les formations, préparer tes candidatures et prendre tes décisions.</p>
+    <p class="small">C'est un accompagnement payant, pris par tes parents.</p>
   </div>
+  <button class="btn" data-share="p-parcoursup">Montrer à mes parents</button>
+  <div class="slot"></div>
   ${installCard(true)}`,
 
 'j-apprendre': () => `

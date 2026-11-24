@@ -34,8 +34,12 @@ window.CONTENU = {
     // Pas de lien commun : chaque formation a son propre accès, envoyé
     // par email après l'achat. Laisser vide (bouton masqué).
     espace_formation: "",
-    // Page Systeme.io « Cap Parcoursup 2027 : être prévenu »
-    prevenir_parcoursup: "https://pascal-tamin.systeme.io/me-prevenir"
+    // Page Systeme.io « Cap Parcoursup 2027 : être prévenu » (plus affichée
+    // depuis l'ouverture de Cap Parcoursup 2027, gardée pour mémoire)
+    prevenir_parcoursup: "https://pascal-tamin.systeme.io/me-prevenir",
+    // Cap Parcoursup 2027 : page de présentation et checklist gratuite
+    cap_parcoursup: "https://pascal-tamin.systeme.io/cap-parcoursup-2027",
+    checklist_parcoursup: "https://parcoursup27.pascaltamin.com"
   },
 
   /* ---------- Motivation et confiance : tests proposés aux jeunes ----------
@@ -63,14 +67,24 @@ window.CONTENU = {
 
   /* ---------- Parcoursup 2027 ---------- */
   parcoursup: {
-    verifie_le: "27 octobre 2026",
+    verifie_le: "24 novembre 2026",
     confirme: [
       "La campagne 2027 se fera encore sur Parcoursup.",
       "Les critères d'examen des formations seront rendus publics.",
-      "Chaque refus sera expliqué."
+      "Une lettre de motivation n'est exigée que si la formation la demande.",
+      "Chaque refus sera expliqué.",
+      "Le calendrier officiel 2027 est publié."
+    ],
+    // Calendrier officiel (source : parcoursup.gouv.fr).
+    // Pour ajouter une date : copier une ligne [ "date", "étape" ],
+    calendrier: [
+      ["17 décembre 2026", "Ouverture de la carte des formations"],
+      ["18 janvier → 11 mars 2027", "Inscription et saisie des vœux"],
+      ["1er avril 2027", "Dernier jour pour compléter son dossier et confirmer ses vœux"],
+      ["1er juin → 10 juillet 2027", "Réponses des formations et décisions"],
+      ["10 juin → 9 septembre 2027", "Phase complémentaire"]
     ],
     pas_encore_connu: [
-      "Le calendrier 2027 n'est pas publié.",
       "Un nouveau système remplacera Parcoursup en 2028 ; son contenu n'est pas arrêté."
     ]
   },
@@ -86,6 +100,8 @@ window.CONTENU = {
     apprendre_a_apprendre: "67 €",
     sante_mentale: "67 €",
     mon_ado: "29 €",
+    cap_en_ligne: "67 €",
+    cap_personnalise: "399 €",
     livre: "dès 10,99 €"
   }
 };
