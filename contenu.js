@@ -21,15 +21,22 @@ window.CONTENU = {
   /* ---------- Liens ---------- */
   liens: {
     mon_ado: "https://monado.pascaltamin.com",
+    // Page de présentation du bilan d'orientation complet
+    bilan_orientation: "https://profilorientation.pascaltamin.com",
+    // Mini test d'orientation (3 min, à faire avec un parent)
+    mini_test: "https://mini-orientation.pascaltamin.com",
+    // Ancien test en accès libre : plus affiché (envoyé après l'appel)
     test_orientation: "https://profilorientation.pascaltamin.com",
     rendez_vous: "https://rdv.pascaltamin.com",
+    // Bilan 4D seul : plus affiché (inclus dans le bilan complet)
     bilan_4d: "https://bilan4d-presentation.pascaltamin.com",
     apprendre_a_apprendre: "https://pascal-tamin.systeme.io/apprendre-a-apprendre",
     sante_mentale: "https://pascal-tamin.systeme.io/formation-sante-mentale-en-ligne",
     audit_methodes: "https://testmemoire.pascaltamin.com",
-    appel_decouverte: "https://rdv.pascaltamin.com/#formulaire",
+    appel_decouverte: "https://rdv.pascaltamin.com",
     livre: "https://livre.pascaltamin.com",
 
+    // Bilan écrit seul : plus affiché
     commande_bilan_ecrit: "https://pascal-tamin.systeme.io/bilan-ecrit",
     // Pas de lien commun : chaque formation a son propre accès, envoyé
     // par email après l'achat. Laisser vide (bouton masqué).
@@ -91,6 +98,8 @@ window.CONTENU = {
 
   /* ---------- Prix ---------- */
   prix: {
+    bilan_complet: "199 €",
+    // Anciens prix, plus affichés
     bilan_ecrit: "29 €",
     entretien_orientation: "90 €",
     bilan_4d: "149 €",
