@@ -181,7 +181,7 @@ parent: () => {
   <h2>Ce qui vous préoccupe</h2>
   <div class="tiles">
     <button class="tile" data-go="p-parcoursup"><b>Parcoursup 2027</b><span>Le calendrier, et Cap Parcoursup 2027</span></button>
-    <button class="tile" data-go="orientation-parents"><b>L'orientation de mon enfant</b><span>Le test gratuit, et après</span></button>
+    <button class="tile" data-go="orientation-parents"><b>L'orientation de mon enfant</b><span>Le mini test, et le bilan</span></button>
     <button class="tile" data-go="p-monado"><b>Comprendre mon ado</b><span>Mon Ado</span></button>
     <button class="tile" data-go="p-accomp"><b>Être accompagné</b><span>Bilans, séances, formations</span></button>
   </div>
@@ -216,26 +216,23 @@ parent: () => {
   ${ext(L.mon_ado,'Commencer gratuitement')}
   <div class="card">
     <span class="eyebrow">Accès complet : ${esc(P.mon_ado)}</span>
-    <p>Ces ${esc(P.mon_ado)} sont entièrement déduits si vous poursuivez avec un bilan (orientation ou 4D) ou un pack de séances. Ils ne sont pas déduits d'une séance seule.</p>
+    <p>Ces ${esc(P.mon_ado)} sont entièrement déduits si vous poursuivez avec le bilan d'orientation, le pack 5 séances ou le Suivi Annuel. Ils ne sont pas déduits d'une séance seule.</p>
   </div>
   ${installCard(false)}`,
 
 'orientation-parents': () => `
   <h1>L'orientation de votre enfant</h1>
   <ol class="steps">
-    <li><span>Votre enfant passe le test <b>Profil Orientation</b> : gratuit, 20 à 25 minutes, de la 3e à l'après-bac.</span></li>
-    <li><span>Avec son accord, ses résultats sont envoyés à Pascal Tamin seul. Ils ne vous sont pas transmis.</span></li>
+    <li><span>Commencez par le <b>mini test d'orientation</b> : 3 minutes, à faire avec votre enfant. Je vous écris ensuite personnellement sous 48 h.</span></li>
+    <li><span>Un <b>appel découverte gratuit</b>, 15 minutes par téléphone, pour faire le point sur sa situation.</span></li>
+    <li><span>Le <b>bilan d'orientation complet</b> : deux questionnaires en ligne, un entretien d'1 h 30 avec votre enfant et vous, et un bilan écrit.</span></li>
   </ol>
-  ${ext(L.test_orientation,'Ouvrir le test')}
-  <p class="small">Le test se remplit par votre enfant, sur votre téléphone ou le sien.</p>
-  <button class="btn ghost" data-share="test">Envoyer le test à mon enfant</button>
-  <div class="slot"></div>
-  <h2>Pour aller plus loin</h2>
+  ${ext(L.mini_test,'Faire le mini test (3 min)')}
+  <h2>Le bilan d'orientation</h2>
   <div class="list">
-    <div class="row"><div>Bilan d'orientation écrit<small>Livré sous 72 h ouvrées. Déductible de l'entretien.</small></div><span class="p">${esc(P.bilan_ecrit)}</span></div>
-    <div class="row"><div>Entretien d'orientation, 1 h 30<small>Bilan écrit inclus.</small></div><span class="p">${esc(P.entretien_orientation)}</span></div>
+    <div class="row"><div>Bilan d'orientation complet<small>Questionnaires, entretien d'1 h 30 et bilan écrit</small></div><span class="p">${esc(P.bilan_complet)}</span></div>
   </div>
-  ${ext(L.commande_bilan_ecrit,'Commander le bilan écrit')}
+  ${ext(L.bilan_orientation,'Découvrir le bilan','btn ghost')}
   ${ext(L.rendez_vous,'Prendre rendez-vous','btn ghost')}
   ${installCard(false)}`,
 
@@ -243,8 +240,7 @@ parent: () => {
   <h1>Être accompagné</h1>
   <span class="eyebrow">Avec Pascal Tamin</span>
   <div class="list">
-    <div class="row"><div>Entretien d'orientation, 1 h 30<small>Bilan écrit inclus</small></div><span class="p">${esc(P.entretien_orientation)}</span></div>
-    <div class="row"><div>Bilan 4D${L.bilan_4d?`<small><a href="${esc(L.bilan_4d)}" target="_blank" rel="noopener">En savoir plus</a></small>`:''}</div><span class="p">${esc(P.bilan_4d)}</span></div>
+    <div class="row"><div>Bilan d'orientation complet<small>Questionnaires, entretien d'1 h 30 et bilan écrit${L.bilan_orientation?` · <a href="${esc(L.bilan_orientation)}" target="_blank" rel="noopener">En savoir plus</a>`:''}</small></div><span class="p">${esc(P.bilan_complet)}</span></div>
     <div class="row"><div>Séance</div><span class="p">${esc(P.seance)}</span></div>
     <div class="row"><div>Pack 5 séances</div><span class="p">${esc(P.pack_5)}</span></div>
     <div class="row"><div>Suivi Annuel Individualisé<small>8 séances, sur candidature</small></div><span class="p">${esc(P.suivi_annuel)}</span></div>
@@ -330,7 +326,7 @@ jeune: () => {
   <h1>Salut</h1>
   ${week}
   <div class="tiles">
-    <button class="tile" data-go="j-test"><b>Mon orientation</b><span>Le test Profil Orientation</span></button>
+    <button class="tile" data-go="j-test"><b>Mon orientation</b><span>Le mini test, avec un parent</span></button>
     <button class="tile" data-go="j-parcoursup"><b>Parcoursup 2027</b><span>Les dates à retenir</span></button>
     <button class="tile" data-go="j-apprendre"><b>Apprendre à apprendre</b><span>Tes méthodes de travail</span></button>
     ${(C.motivation_tests||[]).length ? `<button class="tile" data-go="j-motivation"><b>Motivation et confiance</b><span>Des tests pour mieux te connaître</span></button>` : ''}
@@ -340,18 +336,21 @@ jeune: () => {
 },
 
 'j-test': () => `
-  <h1>Profil Orientation</h1>
-  <p>Un test pour mieux te connaître et réfléchir à ton orientation. Compte 20 à 25 minutes.</p>
-  <div class="card"><p>À la fin, tu choisis si tu envoies tes résultats à Pascal Tamin. Il est le seul à les recevoir. Ils ne sont pas envoyés à tes parents.</p></div>
-  ${ext(L.test_orientation,'Commencer le test')}
-  ${go('j-apres',"J'ai terminé le test",'btn ghost')}
+  <h1>Ton orientation</h1>
+  <p>Un mini test de 3 minutes, à faire avec un de tes parents : 12 questions sur ce qui te plaît. Le résultat s'affiche à la fin, et Pascal Tamin écrit ensuite à ton parent.</p>
+  ${ext(L.mini_test,'Faire le mini test')}
+  <div class="card">
+    <p>Pour aller plus loin, Pascal Tamin propose un bilan d'orientation complet : deux questionnaires, puis un entretien avec toi et tes parents. C'est à décider avec eux.</p>
+    <button class="btn ghost" data-share="orientation-parents">Montrer à mes parents</button>
+    <div class="slot"></div>
+  </div>
   ${installCard(true)}`,
 
 'j-apres': () => `
   <h1>Et maintenant ?</h1>
   <p>Si tu as envoyé tes résultats, Pascal Tamin les a reçus.</p>
   <div class="card">
-    <p>Pascal peut en tirer un bilan écrit, ou en parler avec toi lors d'un entretien. C'est à décider avec tes parents.</p>
+    <p>Pascal peut en parler avec toi lors d'un bilan d'orientation. C'est à décider avec tes parents.</p>
     <button class="btn" data-share="orientation-parents">Montrer à mes parents</button>
     <div class="slot"></div>
     <p class="small">Le lien ouvre la page « Orientation » pour les parents. Il ne contient pas tes résultats.</p>
@@ -479,7 +478,7 @@ $('#back').onclick = () => { if (history.length > 1) history.back(); else nav(ho
 window.addEventListener('hashchange', render);
 
 /* Lien « Envoyer le test » : ouvre directement le test */
-if (location.hash === '#test'){ location.replace(L.test_orientation); }
+if (location.hash === '#test'){ location.replace(L.mini_test); }
 
 render();
 
